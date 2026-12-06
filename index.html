@@ -67,6 +67,17 @@
           </div>
         </div>
 
+        <div class="aside" data-testid="aside">
+          <p class="context" id="context" data-testid="context" data-show="false" aria-hidden="true"></p>
+          <button class="boundary-btn" id="boundary-btn" data-testid="boundary-btn" type="button" aria-pressed="false" hidden>Stop at end of this chapter</button>
+        </div>
+        <p class="sr-only" id="sr-status" data-testid="sr-status" role="status" aria-live="polite"></p>
+        <div class="progress" data-testid="progress">
+          <p class="progress-text" id="progress-text" data-testid="progress-text"></p>
+          <p class="boundary-note" id="boundary-note" data-testid="boundary-note" hidden></p>
+          <div class="progress-bar" aria-hidden="true"><i id="progress-fill" data-testid="progress-fill"></i></div>
+        </div>
+
         <nav class="reader-controls" aria-label="Playback">
           <button class="nav-button nav-bottom previous" data-testid="btn-back" type="button">
             <span class="arrow" aria-hidden="true">←</span>

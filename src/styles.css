@@ -1653,3 +1653,100 @@ noscript {
 .speed-scale input[type="range"] {
   pointer-events: none;
 }
+
+/* ===== Chapter progress, paused-word context, stop-at-end notice (adapted from the AP speed reader) =====
+   Quiet by design: one fixed transparency each, never changed by hover, focus, press or tap.
+   Space is reserved (the context and the notice share one block) so nothing jumps when they appear. */
+.aside {
+  width: min(560px, 100%);
+  min-height: calc(3 * 1.45 * 0.92rem);
+  margin: 14px auto 0;
+  display: grid;
+  place-items: center;
+}
+
+.aside > * {
+  grid-area: 1 / 1;
+}
+
+.context {
+  max-width: 34em;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.context[data-show="false"] {
+  visibility: hidden;
+}
+
+.context .ctx-current {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.boundary-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  opacity: 0.85;
+  transition: none;
+}
+
+.boundary-btn[aria-pressed="true"]::before {
+  content: "\2713\00a0";
+}
+
+.boundary-btn[aria-pressed="true"] {
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+}
+
+.progress {
+  width: min(560px, 100%);
+  margin: 8px auto 0;
+  opacity: 0.85;
+}
+
+.progress-text,
+.boundary-note {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.boundary-note {
+  color: var(--accent-bright);
+  font-family: var(--serif);
+  font-size: 0.78rem;
+}
+
+.progress-bar {
+  height: 6px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+}
+
+.progress-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent-bright);
+}
+
+.minimal-mode .aside,
+.minimal-mode .progress {
+  display: none;
+}

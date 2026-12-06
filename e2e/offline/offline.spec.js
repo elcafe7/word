@@ -193,6 +193,43 @@ for (const e of EDITIONS) {
       expect(g.errors).toEqual([]);
     });
 
+    test('chapter progress, paused-word context and Stop at end of chapter work from file://', async ({ page }) => {
+      const g = await guard(page);
+      await page.goto(url(e, '#/John-3-33'));
+      await dismissWelcome(page);
+      await ready(page);
+      await expect(tid(page, 'progress-text')).toHaveText(/^John, chapter 3 of 21 · \d+% of this chapter$/);
+      await expect(tid(page, 'context')).toBeVisible();
+      await expect(tid(page, 'ctx-current')).toHaveText('He');
+      await tid(page, 'wpm-slider').fill('900');
+      await expect(tid(page, 'wpm-value')).toHaveText('900');
+      await tid(page, 'btn-play').click();
+      await expect(tid(page, 'context')).toBeHidden();
+      const btn = tid(page, 'boundary-btn');
+      await expect(btn).toBeVisible({ timeout: 10000 });
+      await btn.click();
+      await expect(btn).toHaveAttribute('aria-pressed', 'true');
+      await expect(tid(page, 'boundary-note')).toHaveText('Stopped at the end of John 3. Press Play to continue.', { timeout: 20000 });
+      await expect(tid(page, 'btn-play')).toHaveAttribute('data-state', 'paused');
+      await expect(tid(page, 'status-text')).toHaveText('John 3:36');
+      await expect(tid(page, 'progress-text')).toContainText('100% of this chapter');
+      await expect(tid(page, 'context')).toBeVisible();
+      await page.waitForTimeout(2000);
+      await expect(tid(page, 'status-text')).toHaveText('John 3:36');
+      await tid(page, 'btn-play').click();
+      await expect(tid(page, 'status-text')).toHaveText('John 4:1', { timeout: 10000 });
+      await expect(tid(page, 'btn-play')).toHaveAttribute('data-state', 'playing');
+      await expect(tid(page, 'progress-text')).toContainText('chapter 4 of 21');
+      if (e.apoc) {
+        const slug = e.lastApoc.replace(/ /g, '-').replace(':', '-');
+        await page.evaluate((h) => { location.hash = `#/${h}`; }, slug);
+        await expect(tid(page, 'status-text')).toHaveText(e.lastApoc);
+        await expect(tid(page, 'progress-text')).toHaveText(/^2 Maccabees, chapter 15 of 15 · \d+% of this chapter$/);
+      }
+      expect(g.offsite()).toEqual([]);
+      expect(g.errors).toEqual([]);
+    });
+
     test('A6/A7 theme and speed controls work; place, theme and speed are kept on reload', async ({ page }) => {
       const g = await guard(page);
       await page.goto(url(e, '#/John-1-1'));
