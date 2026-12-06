@@ -16,6 +16,7 @@ import { createSpeedScale, snapWpm } from './app/ui/speed.js';
 import { createPicker } from './app/ui/picker.js';
 import { createWelcome } from './app/ui/welcome.js';
 import { createBrake } from './app/ui/brake.js';
+import { createChapterUi } from './app/ui/chapter.js';
 import { installKeys } from './app/ui/keys.js';
 import { installOfflineFetch } from './app/offline-data.js';
 import { installOfflineUi, removeQuickLookHint } from './app/offline.js';
@@ -108,12 +109,15 @@ function boot(index) {
   let pendingPush = false;
   let started = false;
 
+  const chapterUi = createChapterUi({ onToggleStop: (on) => player.setStopAtEnd(on) });
+
   const player = createPlayer({
     index, base: BASE, fetchFn: window.fetch.bind(window), settings,
     onRender: (s, reason) => onRender(s, reason),
     onState: (s) => {
       card.setLoading(s.loading);
       controls.renderPlay(s, settings.wpm);
+      if (s.edition) chapterUi.render(s, player.getPassage());
       if (!s.playing && s.edition) persist();
       if (s.playing) void wakelock.request();
       else void wakelock.release();
@@ -149,6 +153,7 @@ function boot(index) {
     card.render(s, settings);
     controls.renderPosition(s, ed);
     controls.renderPlay(s, settings.wpm);
+    chapterUi.render(s, player.getPassage());
     setFooterEdition(ed);
     const key = `${s.edition}/${s.abbr}/${s.chapter}/${s.verse}`;
     if (__WORD_OFFLINE__) {

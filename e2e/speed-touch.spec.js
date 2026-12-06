@@ -103,7 +103,6 @@ for (const width of [320, 390, 1280]) {
       expect(overlap, `${id} overlaps the speed panel`).toBe(false);
     }
     const play = await tid(page, 'btn-play').boundingBox();
-    const min = await tid(page, 'btn-minimal').boundingBox();
     const tap = (x, y) => (info.project.name === 'desktop' ? page.mouse.click(x, y) : page.touchscreen.tap(x, y));
     // Play: the edge nearest the scale.
     const playY = play.y + play.height > g.panel.top ? play.y + 2 : play.y + play.height - 2;
@@ -112,7 +111,10 @@ for (const width of [320, 390, 1280]) {
     await tap(play.x + play.width / 2, playY);
     await expect(tid(page, 'btn-play')).not.toHaveAttribute('data-state', 'playing');
     expect(await value(page)).toBe(300);
-    // Minimal: its edge nearest the scale.
+    // Minimal: its edge nearest the scale. The chapter progress block below the card can push it under the fold
+    // on a short viewport, so scroll it into view first (the tap must land on the button, not past the screen).
+    await tid(page, 'btn-minimal').scrollIntoViewIfNeeded();
+    const min = await tid(page, 'btn-minimal').boundingBox();
     await tap(min.x + min.width / 2, min.y + 2);
     await expect(page.locator('html')).toHaveClass(/minimal-mode/);
     expect(await value(page)).toBe(300);

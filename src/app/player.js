@@ -5,6 +5,7 @@ import { bookByAbbr, fetchJson, LoadError, nextChapter, prevChapter } from './bo
 
 const CACHE_MAX = 4;
 const LOADING_DELAY = 300;
+const NEAR_END = 40;
 
 /**
  * @param {object} o
@@ -36,6 +37,9 @@ export function createPlayer(o) {
   let playing = false;
   let ended = false;
   let loading = false;
+  let stopAtEnd = false; // one-shot: pause at the end of this chapter instead of rolling into the next
+  let held = false; // paused at a chapter end by stopAtEnd; Play continues into the next chapter
+  let advancing = false; // loading the next chapter after a rollover
   let prefetchArmed = true;
   let op = 0;
   let lastFetchUrl = null;
@@ -102,6 +106,9 @@ export function createPlayer(o) {
     const book = bookByAbbr(index, abbr);
     cur = { edition, abbr, chapter, book, passage };
     ended = false;
+    stopAtEnd = false;
+    held = false;
+    advancing = false;
     prefetchArmed = true;
     frame = { index: tokenIndex, end: tokenIndex + 1 };
     const es = engineSettings();
@@ -158,14 +165,27 @@ export function createPlayer(o) {
       onState(getState());
       return;
     }
+    if (stopAtEnd) {
+      stopAtEnd = false;
+      held = true;
+      onRender(getState(), 'hold');
+      onState(getState());
+      return;
+    }
+    return advance(nx);
+  }
+
+  async function advance(nx) {
     const mine = ++op;
     const { edition } = cur;
+    advancing = true;
     try {
       const passage = await withLoading(fetchChapter(edition, nx.abbr, nx.chapter));
       if (mine !== op) return;
       install(edition, nx.abbr, nx.chapter, passage, 0, true, 'open');
     } catch (e) {
       if (mine !== op) return;
+      advancing = false;
       reportError(e, { edition, abbr: nx.abbr, chapter: nx.chapter, verse: 1, word: 0 });
     }
   }
@@ -176,6 +196,8 @@ export function createPlayer(o) {
   async function open(target, opts = {}) {
     const { edition, abbr, chapter } = target;
     const mine = ++op;
+    held = false;
+    advancing = false;
     if (engine) engine.pause();
     try {
       const passage = await withLoading(fetchChapter(edition, abbr, chapter));
@@ -188,17 +210,31 @@ export function createPlayer(o) {
     }
   }
 
+  /** True in the chapter's last verse or its last NEAR_END words, whichever starts earlier. */
+  function nearEnd(p) {
+    let j = p.verseLens.length - 1;
+    while (j > 0 && p.verseLens[j] === 0) j -= 1;
+    const from = Math.max(0, Math.min(p.verseStarts[j] ?? 0, p.tokens.length - NEAR_END));
+    return frame.index >= from;
+  }
+
   function getState() {
     if (!cur) {
       return { edition: null, abbr: null, book: null, chapter: 0, verse: 0, word: 0, index: 0, frameEnd: 0, playing: false, ended: false, tokensLen: 0, loading, words: [] };
     }
     const p = cur.passage;
     const vi = verseIndexAt(p, frame.index);
+    const len = p.tokens.length;
+    const hasNext = !!nextChapter(index, cur.abbr, cur.chapter);
     return {
       edition: cur.edition, abbr: cur.abbr, book: cur.book, chapter: cur.chapter,
       verse: p.verseNums[vi], word: Math.max(0, frame.index - p.verseStarts[vi]),
-      index: frame.index, frameEnd: frame.end, playing, ended, tokensLen: p.tokens.length, loading,
+      index: frame.index, frameEnd: frame.end, playing, ended, tokensLen: len, loading,
       words: p.tokens.slice(frame.index, frame.end),
+      chapters: cur.book ? cur.book.verses.length : 0,
+      pct: len ? Math.min(100, Math.round((100 * frame.end) / len)) : 0,
+      boundary: held ? 'held' : hasNext && (stopAtEnd || (playing && nearEnd(p))) ? 'stop-at-end' : null,
+      stopAtEnd, busy: advancing,
     };
   }
 
@@ -206,6 +242,8 @@ export function createPlayer(o) {
     if (!engine) return;
     ++op;
     ended = false;
+    held = false;
+    advancing = false;
     engine.seek(i);
     frame = { index: engine.getIndex(), end: engine.getFrameEnd() };
     onRender(getState(), 'seek');
@@ -216,6 +254,12 @@ export function createPlayer(o) {
     open: (target) => open(target),
     play() {
       if (!engine) return;
+      if (held) {
+        held = false;
+        const nx = nextChapter(index, cur.abbr, cur.chapter);
+        if (nx) void advance(nx);
+        return;
+      }
       if (ended) {
         const p = cur.passage;
         const last = p.verseLens.length - 1;
@@ -226,6 +270,12 @@ export function createPlayer(o) {
     },
     pause() {
       if (engine) engine.pause();
+    },
+    /** Arm or clear "stop at the end of this chapter" (one chapter only; cleared when the chapter changes). */
+    setStopAtEnd(on) {
+      if (!cur || held || !nextChapter(index, cur.abbr, cur.chapter)) return;
+      stopAtEnd = !!on;
+      onRender(getState(), 'stop');
     },
     toggle() {
       if (playing) this.pause();
@@ -285,6 +335,7 @@ export function createPlayer(o) {
     },
     getState,
     getTokens: () => (cur ? cur.passage.tokens : []),
+    getPassage: () => (cur ? cur.passage : null),
     getEngineMults: () => (engine ? engine.getMults() : null),
     lastUrl: () => lastFetchUrl,
     isLoaded: () => !!cur,

@@ -104,6 +104,8 @@ Or skip the download and read online at **[apocalypse.press/word](https://apocal
 
 <kbd>←</kbd> goes back to the start of the current verse first, then to the verse before. Reading rolls on from the end of a chapter into the next one.
 
+Under the card, a thin bar shows where you are in the chapter, for example **John, chapter 3 of 21 · 42% of this chapter**. When you pause, the sentence around the current word appears with the word marked. Near the end of a chapter, a **Stop at end of this chapter** button appears; tap it and Word pauses on the last word instead of rolling on, and Play carries on into the next chapter. Minimalist mode hides all three.
+
 ## Your place is saved
 
 Each file remembers your book, chapter, verse, word, speed and theme in that browser, so it opens where you left off. The address bar also shows your verse, so a bookmark brings you back there.
