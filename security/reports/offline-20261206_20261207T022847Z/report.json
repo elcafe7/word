@@ -1,0 +1,11 @@
+{
+  "tag": "offline-20261206",
+  "timestamp": "20261207T022847Z",
+  "date_utc": "2026-12-07T02:28:47Z",
+  "status": "published",
+  "result": "pass",
+  "folder": "reports/offline-20261206_20261207T022847Z",
+  "summary": "reports/offline-20261206_20261207T022847Z/summary.md",
+  "release_url": "https://github.com/elcafe7/word/releases/tag/offline-20261206",
+  "run_url": "https://github.com/elcafe7/word/actions/runs/47735737005"
+}
