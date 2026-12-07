@@ -2,7 +2,7 @@
 
 # Word
 
-**Current offline release: [offline-20261125-1](https://github.com/elcafe7/word/releases/tag/offline-20261125-1)** · 25 November 2026
+**Current offline release: [offline-20261206](https://github.com/elcafe7/word/releases/tag/offline-20261206)** · 6 December 2026
 
 **Scripture one word at a time.**
 A Bible speed reading app: each word with a red focus letter, at the speed you choose, in your browser, even with no internet.
@@ -12,7 +12,7 @@ A Bible speed reading app: each word with a red focus letter, at the speed you c
 
 ### [Geneva 1599](https://github.com/elcafe7/word/releases/latest/download/word-geneva1599.html) · [KJV](https://github.com/elcafe7/word/releases/latest/download/word-kjv.html) · [KJV 1611](https://github.com/elcafe7/word/releases/latest/download/word-kjv1611.html)
 
-<sub>offline-20261125-1 · one HTML file per Bible · about 4.3 MB each · free · <a href="https://github.com/elcafe7/word/releases/latest">release page</a></sub>
+<sub>offline-20261206 · one HTML file per Bible · about 4–5 MB each · free · <a href="https://github.com/elcafe7/word/releases/latest">release page</a></sub>
 
 [**Read online**](https://apocalypse.press/word/) · [Verse](https://apocalypse.press/verse/) · [Scroll](https://apocalypse.press/scroll/)
 
@@ -27,7 +27,8 @@ A Bible speed reading app: each word with a red focus letter, at the speed you c
 
 <sub>A project of <a href="https://jesuspeoplesf.com">Jesus People SF</a> &amp; <a href="https://apocalypse.press">Apocalypse Press</a> · <a href="https://jesuspeoplesf.com/donate/">Donate</a></sub>
 
-<img src="readme-assets/word-phone.png" alt="Word on a phone showing John 3:16 in the Geneva Bible, with the word “For” and its red focus letter" width="300">
+<img src="readme-assets/word-phone-20261206.png" alt="Word on a phone showing John 3:16 in the Geneva Bible: the word “For” with its red focus letter, the sentence around it, and “John, chapter 3 of 21 · 42% of this chapter”" width="300">
+<img src="readme-assets/word-phone-stop-20261206.png" alt="Word on a phone near the end of John 3, with the “Stop at end of this chapter” button and progress at 95%" width="300">
 
 </div>
 
