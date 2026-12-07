@@ -196,7 +196,7 @@ OpenSSF Scorecard JSON. Index of all runs, newest first:
 [security/latest.json](security/latest.json)).
 
 <!-- security-reports:start -->
-Latest: `offline-20261125-1` on 2026-11-26 00:18:55 UTC, result **pass** ([summary](security/reports/offline-20261125-1_20261126T001855Z/summary.md)). All runs: [security/README.md](security/README.md).
+Latest: `offline-20261206` on 2026-12-07 02:28:47 UTC, result **pass** ([summary](security/reports/offline-20261206_20261207T022847Z/summary.md)). All runs: [security/README.md](security/README.md).
 <!-- security-reports:end -->
 
 ---

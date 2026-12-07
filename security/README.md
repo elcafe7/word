@@ -10,6 +10,7 @@ its report stays a workflow artifact and the "Release blocked" issue has the fin
 
 | Date (UTC) | Release | Result | Report |
 |---|---|---|---|
+| 2026-12-07 02:28:47 UTC | `offline-20261206` | pass | [summary](reports/offline-20261206_20261207T022847Z/summary.md) |
 | 2026-11-26 00:18:55 UTC | `offline-20261125-1` | pass | [summary](reports/offline-20261125-1_20261126T001855Z/summary.md) |
 
 Setup the maintainer does by hand (OpenSSF Best Practices, Socket.dev):
